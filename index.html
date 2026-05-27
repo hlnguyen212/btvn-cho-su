@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bé Su Học Toán Lớp 3</title>
+    <style>
+        /* Cấu hình Font chữ Comic Sans và nền hoạt hình mềm mại */
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #eef9ff;
+            background-image: radial-gradient(#ffe699 1px, transparent 1px), radial-gradient(#ffe699 1px, #eef9ff 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border: 6px solid #4caeff;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 12px 0 #b3d9ff, 0 20px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Nút Setting ở góc trên bên phải */
+        .btn-setting {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffb703;
+            border: 3px solid #fb8500;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #fb8500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.1s;
+        }
+        .btn-setting:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Tiêu đề chính */
+        h1 {
+            color: #ff477e;
+            text-align: center;
+            font-size: 32px;
+            margin-top: 10px;
+            text-shadow: 2px 2px 0px #ffb3c6;
+        }
+
+        /* Màn hình chính */
+        #screen-home {
+            text-align: center;
+            padding: 40px 10px;
+        }
+
+        .avatar-welcome {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Các lớp nút bấm to, dễ nhấn phong cách hoạt hình */
+        .btn-large {
+            background: #4cc9f0;
+            border: 4px solid #4361ee;
+            border-radius: 20px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 15px 40px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #4361ee;
+            transition: all 0.1s;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .btn-large:active {
+            transform: translateY(8px);
+            box-shadow: none;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            border-color: #388e3c;
+            box-shadow: 0 8px 0 #388e3c;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            border-color: #d32f2f;
+            box-shadow: 0 8px 0 #d32f2f;
+        }
+
+        /* Khung hiển thị câu hỏi */
+        .quiz-box {
+            font-size: 16pt; /* Font chữ cỡ 16 theo yêu cầu */
+            line-height: 1.6;
+            margin-bottom: 25px;
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 8px solid #4caeff;
+            white-space: pre-line;
+        }
+
+        /* Đồng hồ và số câu */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .timer {
+            background: #ffccd5;
+            color: #ff477e;
+            padding: 8px 15px;
+            border-radius: 50px;
+            border: 2px solid #ff477e;
+        }
+
+        /* Phần nhập đáp án */
+        .answer-zone {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .answer-input {
+            width: 80%;
+            max-width: 300px;
+            font-size: 22px;
+            padding: 12px;
+            text-align: center;
+            border: 4px solid #4caeff;
+            border-radius: 15px;
+            outline: none;
+            background: #fff8e7;
+        }
+        .answer-input:focus {
+            border-color: #ff477e;
+        }
+
+        .hint-text {
+            font-size: 13px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Màn hình kết quả */
+        .result-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .reward-msg {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 15px;
+            line-height: 1.6;
+        }
+        .reward-success {
+            background: #d4edda;
+            color: #155724;
+            border: 3px dashed #28a745;
+        }
+        .reward-fail {
+            background: #fff3cd;
+            color: #856404;
+            border: 3px dashed #ffc107;
+        }
+
+        /* Màn hình Quản lý Excel */
+        .admin-table-container {
+            overflow-x: auto;
+            max-height: 400px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: #4caeff;
+            color: white;
+            position: sticky;
+            top: 0;
+            padding: 10px;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        td[contenteditable="true"] {
+            background: #fffdf3;
+            cursor: pointer;
+        }
+        td[contenteditable="true"]:focus {
+            background: #fff;
+            outline: 2px solid #ff477e;
+        }
+
+        /* Các lớp ẩn màn hình */
+        .screen {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="btn-setting" onclick="openAdmin()" title="Quản lý bài tập">⚙️</button>
+
+    <div id="screen-home" class="screen active">
+        <div class="avatar-welcome">🐱 Learning Toán Lớp 3</div>
+        <h1>Chào mừng bé Su đến với bài test!</h1>
+        <p style="font-size: 18px; color: #666; margin-bottom: 40px;">Bé đã sẵn sàng thử sức với 20 câu hỏi chưa nào?</p>
+        <button class="btn-large" onclick="startQuiz()">Bắt đầu làm bài 🚀</button>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+        <div class="quiz-header">
+            <span id="quiz-progress" style="background: #e1f5fe; padding: 8px 15px; border-radius: 50px;">Câu số: 1/20</span>
+            <span class="timer">⏳ Còn lại: <span id="countdown">120</span> giây</span>
+        </div>
+        
+        <div class="quiz-box" id="quiz-question-text">
+            </div>
+
+        <div class="answer-zone">
+            <p style="font-weight: bold; margin-bottom: 10px; font-size: 18px; color: #ff477e;">Điền đáp án của con vào đây:</p>
+            <input type="text" id="student-answer" class="answer-input" placeholder="Nhập đáp số (Ví dụ: A, B, 856...)" autocomplete="off">
+            <div class="hint-text">(Đối với câu trắc nghiệm, con điền chữ cái A, B, C hoặc D nhé)</div>
+        </div>
+
+        <div style="text-align: right; margin-top: 20px;">
+            <button class="btn-large btn-success" onclick="nextQuestion()">Câu Tiếp Theo ➡️</button>
+        </div>
+    </div>
+
+    <div id="screen-result" class="screen">
+        <h1>📊 Kết quả bài làm của bé Su</h1>
+        <div class="result-box">
+            <div style="font-size: 22px; margin: 15px 0;">
+                ✅ Số câu trả lời ĐÚNG: <span id="res-correct" style="color: green; font-weight: bold; font-size: 28px;">0</span> / 20
+            </div>
+            <div style="font-size: 22px; margin: 15px 0;">
+                ❌ Số câu trả lời SAI: <span id="res-wrong" style="color: red; font-weight: bold; font-size: 28px;">0</span>
+            </div>
+
+            <div id="reward-message" class="reward-msg">
+                </div>
+
+            <button class="btn-large" onclick="goHome()" style="margin-top: 20px;">Quay lại màn hình chính 🏠</button>
+        </div>
+    </div>
+
+    <div id="screen-admin" class="screen">
+        <h1>🛠️ Màn Hình Quản Lý Bài Tập (Dành Cho Phụ Huynh)</h1>
+        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">💡 Hướng dẫn: Nhấp trực tiếp vào các ô thuộc cột <b>"Câu hỏi"</b> hoặc <b>"Đáp Số"</b> để chỉnh sửa nội dung. Hệ thống sẽ tự cập nhật vào kho bài tập hiện tại.</p>
+        
+        <div class="admin-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">STT</th>
+                        <th style="width: 70%;">Câu hỏi</th>
+                        <th style="width: 20%;">Đáp Số</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                    </tbody>
+            </table>
+        </div>
+
+        <div style="text-align: right; margin-top: 15px;">
+            <button class="btn-large btn-danger" onclick="goHome()" style="padding: 10px 25px; font-size: 16px;">Thoát Quản Lý 🚪</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // DATA KHO BÀI TẬP GỒM 65 CÂU HỎI
+    let dbQuestions = [
+        {stt: 1, question: "Tích của 106 và 8 là:\n\nA. 114\nB. 96\nC. 808\nD. 848", answer: "D"},
+        {stt: 2, question: "Phép tính 8x9+8 có kết quả là:\n\nA. 72\nB. 144\nC. 90\nD. 80", answer: "D"},
+        {stt: 3, question: "12 giảm đi 4 đơn vị rồi gấp lên 6 lần được:\n\nA. 3\nB.48\nC. 8\nD. 64", answer: "B"},
+        {stt: 4, question: "Cửa hàng có 49 lít nước mắm. Người ta đóng đều vào các can 5 lít. Hỏi người ta đóng được bao nhiêu can như thế và thừa mấy lít nước mắm?\n\nA. 9 can thừa 3 lít\nB. 10 can\nC. 10 lít\nD. 9 can và thừa 4 lít", answer: "D"},
+        {stt: 5, question: "Gói gia vị nằm trong gói mì tôm nặng khoảng:\n\nA. 2000 g\nB. 2 kg\nC. 20 g\nD. 20 kg", answer: "C"},
+        {stt: 6, question: "1/3 của 63 xe đạp là:\n\nA. 21 xe đạp\nB. 22 xe đạp\nC. 24 xe đạp\nD. 189 xe đạp", answer: "A"},
+        {stt: 7, question: "Sợi dây 8 dm gấp sợi dây 4 cm số lần là:\n\nA. 2 lần\nB. 4 lần\nC. 20 lần\nD. 40 lần", answer: "C"},
+        {stt: 8, question: "Trong phép chia hết, 6 chia cho số nào trong các số sau được thương bé nhất?\n\nA. 1\nB. 2\nC. 3\nD. 6", answer: "D"},
+        {stt: 9, question: "Đặt tính rồi tính: 107 x 8", answer: "856"},
+        {stt: 10, question: "Đặt tính rồi tính: 237 x 2", answer: "474"},
+        {stt: 11, question: "Đặt tính rồi tính: 279 : 3", answer: "93"},
+        {stt: 12, question: "Đặt tính rồi tính: 724 : 6", answer: "120 dư 4"},
+        {stt: 13, question: "Tính giá trị biểu thức: 134 x 3 + 16", answer: "418"},
+        {stt: 14, question: "Điền số thích hợp vào chỗ chấm: 8 cm 4 mm = ......... mm", answer: "84"},
+        {stt: 15, question: "Điền số thích hợp vào chỗ chấm: 5 kg = ............... g", answer: "5000"},
+        {stt: 16, question: "Điền số thích hợp vào chỗ chấm: 6000 mm = ............ m", answer: "6"},
+        {stt: 17, question: "Điền số thích hợp vào chỗ chấm: 37 mm = ........ cm ....... mm", answer: "3 cm 7 mm"},
+        {stt: 18, question: "Mẹ đi chợ mua được 14 quả na. Bà đi chợ mua được một số quả na, biết số na của bà gấp 3 lần số na của mẹ mua. Hỏi cả hai người mua được bao nhiêu quả na?", answer: "56"},
+        {stt: 19, question: "Số thích hợp để điền vào ô trống là : [ ] : 7 = 105\n\nA. 705\nB. 735\nC. 15\nD. 135", answer: "B"},
+        {stt: 20, question: "Trong phép chia với số chia là 5 thì các số dư có thể là:\n\nA. 0;1;2;3;4\nB. 1;2;3;4;5\nC. 1;2;3\nD. 1;2;3;4", answer: "A"},
+        {stt: 21, question: "Số dư của phép chia 235 : 6 là:\n\nA. 1\nB. 2\nC. 3\nD. 4", answer: "A"},
+        {stt: 22, question: "Cô Lan có 1 kg đường, cô dùng làm bánh hết 400g, số đường còn lại được chia đều vào 2 túi nhỏ. Hỏi mỗi túi nhỏ có bao nhiêu đường?\n\nA. 600 g\nB. 30 g\nC. 300 kg\nD. 300 g", answer: "D"},
+        {stt: 23, question: "Con gà trống nặng khoảng:\n\nA. 200 g\nB. 2 kg\nC. 20 g\nD. 20 kg", answer: "B"},
+        {stt: 24, question: "1/3 của 360 m là:\n\nA. 102 m\nB. 120 m\nC. 130 m\nD. 125 m", answer: "B"},
+        {stt: 25, question: "Chọn câu đúng:\n\nA. Phép chia nào cũng có số dư bằng 0\nB. Số dư luôn nhỏ hơn hoặc bằng số chia\nC. Số chia luôn nhỏ hơn số dư\nD. Số dư luôn luôn nhỏ hơn số chia", answer: "D"},
+        {stt: 26, question: "342 giảm đi 6 lần thì được bao nhiêu?\n\nA. 56\nB. 57\nC. 58\nD. 59", answer: "B"},
+        {stt: 27, question: "Điền số thích hợp vào chỗ trống: 239 + ..... = 573\n\nA. 324\nB. 334\nC. 434\nD. 343", answer: "B"},
+        {stt: 28, question: "Trong một phép nhân, biết thừa số thứ nhất là 8 và tích là 48. Tìm thừa số thứ hai?\n\nA. 7\nB. 8\nC. 9\nD. 6", answer: "D"},
+        {stt: 29, question: "Cho dãy số sau: 45, 54, 63, ...... , ....... Số cần điền tiếp vào dãy số trên là:\n\nA. 64, 72\nB. 72, 80\nC. 72, 81\nD. 65, 81", answer: "C"},
+        {stt: 30, question: "Một cửa hàng có 72 kg gạo. Họ đổ số gạo đó vào các bao, mỗi bao gạo đựng 8 kg. Hỏi cửa hàng đó có tất cả bao nhiêu bao gạo?\n\nA. 9 kg gạo\nB. 9 bao gạo\nC. 8 kg gạo\nD. 8 bao gạo", answer: "B"},
+        {stt: 31, question: "........ x 8 > 7 x 9. Số thích hợp có thể điền vào chỗ chấm là:\n\nA. 5\nB. 6\nC. 9\nD. 7", answer: "C"},
+        {stt: 32, question: "Cho phép chia sau: 54 : 6 = 9. Số bị chia là:\n\nA. 6\nB. 9\nC. 54\nD. 19", answer: "C"},
+        {stt: 33, question: "Hoa làm một chiếc hộp có dạng khối hộp chữ nhật. Mỗi mặt dùng 1 tờ giấy màu. Hỏi để làm 5 chiếc hộp như thế Hoa cần bao nhiêu tờ giấy màu?", answer: "30"},
+        {stt: 34, question: "Con mèo cân nặng 6 kg. Con chó cân nặng gấp 4 lần con mèo. Vậy con chó cân nặng là:\n\nA. 10 kg\nB. 24 kg\nC. 30 kg\nD. 18 kg", answer: "B"},
+        {stt: 35, question: "Nhà An có 2 chục con gà. Số vịt nặng gấp 4 lần số gà. Vậy số vịt nhà An có là:\n\nA. 8 con\nB. 60 con\nC. 50 con\nD. 80 con", answer: "D"},
+        {stt: 36, question: "8 gấp lên mấy lần thì được 56?\n\nA. 8 lần\nB. 7 lần\nC. 6 lần\nD. 5 lần", answer: "B"},
+        {stt: 37, question: "Thương của 48 và 4 là:\n\nA. 44\nB. 11\nC. 12\nD. 10", answer: "C"},
+        {stt: 38, question: "Phép chia có số dư bằng 3 là:\n\nA. 72: 5\nB. 23 : 4\nC. 76 : 9\nD. 80 : 4", answer: "C"},
+        {stt: 39, question: "1/7 của 875 quả táo là:\n\nA. 125 quả táo\nB. 152 quả táo\nC. 126 quả táo", answer: "A"},
+        {stt: 40, question: "19 chia 5 được 3, dư mấy?\n\nA. 4\nB. 3\nC. 2\nD. 1", answer: "D"},
+        {stt: 41, question: "Trong các phép tính sau, phép tính có số dư lớn nhất là:\n\nA. 59 : 5\nB. 90 : 8\nC. 67 : 4\nD. 90 : 7", answer: "B"},
+        {stt: 42, question: "Nhà Mai có 25 con gà trống. Số gà mái của nhà Mai gấp 3 lần số gà trống. Vậy nhà Mai có số gà mái nhiều hơn số gà trống là:\n\nA. 75 con\nB. 100 con\nC. 43 con\nD. 50 con", answer: "D"},
+        {stt: 43, question: "1/6 của 66 lít nước mắm là:\n\nA. 12 lít\nB. 10 lít\nC. 11 lít\nD. 366 lít", answer: "C"},
+        {stt: 44, question: "Cô Lan có 16 cái bút. Cô Hà có 8 cái bút. Hỏi số bút của cô Lan gấp mấy lần số bút của cô Hà?\n\nA. 2 lần\nB. 4 lần\nC. 24 lần\nD. 8 lần", answer: "A"},
+        {stt: 45, question: "Phép nhân 48 x 2 có tích là :\n\nA. 50\nB. 86\nC. 96\nD. 130", answer: "C"},
+        {stt: 46, question: "Số liền sau của số 800 là:\n\nA. 799\nB. 800\nC. 801\nD. 810", answer: "C"},
+        {stt: 47, question: "Một người nuôi 45 con thỏ. Sau khi bán đi 10 con, người đó nhốt đều số thỏ còn lại vào 7 chuồng. Hỏi mỗi chuồng nhốt mấy con thỏ?\n\nA. 5\nB. 7\nC. 17\nD. 35", answer: "A"},
+        {stt: 48, question: "Con lợn cân nặng 50 kg, con ngỗng nặng 5 kg. Con lợn cân nặng gấp con ngỗng số lần là:\n\nA. 5 lần\nB. 10 lần\nC. 45 lần\nD. 55 lần", answer: "B"},
+        {stt: 49, question: "Số 783 được đọc là:\n\nA. Bảy tám ba\nB. Bảy trăm tám mươi ba\nC. Bảy trăm ba mươi tám\nD. Bảy tăm tám mươi ba", answer: "B"},
+        {stt: 50, question: "Cho …… + 37 = 123. Số thích hợp điền vào chỗ chấm là:\n\nA. 88\nB. 86\nC. 160\nD. 168", answer: "B"},
+        {stt: 51, question: "Mai cắm 26 bông hoa vào 4 lọ. Vậy mỗi lọ có bao nhiêu bông hoa và thừa ra mấy bông hoa?\n\nA. mỗi lọ 6 bông thừa 1 bông\nB. mỗi lọ 6 bông thừa 2 bông\nC. mỗi lọ 4 bông thừa 3 bông\nD. mỗi lọ 5 bông thừa 1 bông", answer: "B"},
+        {stt: 52, question: "Phép tính 27 : 9 + 5 có kết quả là:\n\nA. 14\nB. 9\nC. 8\nD. 15", answer: "C"},
+        {stt: 53, question: "Mẹ 32 tuổi. Tuổi con bằng tuổi mẹ giảm đi 4 lần. Tuổi con là:\n\nA. 28 tuổi\nB. 6 tuổi\nC. 8 tuổi\nD. 7 tuổi", answer: "C"},
+        {stt: 54, question: "Cho dãy số sau: 8; 16; 24; 32;….;….;….; 64. Số thích hợp vào chỗ chấm lần lượt là:\n\nA. 33; 34; 35\nB. 40; 48; 56", answer: "B"},
+        {stt: 55, question: "Số 478 đọc là:\n\nA. Bốn trăm bảy mươi tám.\nB. Bốn trăm bảy tám.\nC. Bốn trăm tám mươi bẩy.", answer: "A"},
+        {stt: 56, question: "Cho đường gấp khúc ABCDE có độ dài các cạnh AB=BC=13cm, CD=15cm, DE=19cm. Vậy độ dài đường gấp khúc ABCDE dài bao nhiêu đề-xi-mét?\n\nA. 47\nB. 60\nC. 37\nD. 6", answer: "D"},
+        {stt: 57, question: "Tính giá trị của biểu thức: 999 – 448 : (8 – 4)", answer: "887"},
+        {stt: 58, question: "Tính giá trị của biểu thức: 56 × (15 – 9) : 7", answer: "48"},
+        {stt: 59, question: "Tính giá trị của biểu thức: (54m + 36m) × 7", answer: "630m"},
+        {stt: 60, question: "Tính giá trị của biểu thức: 280kg – 80kg : 4", answer: "260kg"},
+        {stt: 61, question: "Thư viện nhà trường có 95 quyển truyện cổ tích và 55 quyển truyện tranh. Cô Thư viện chia hết số truyện trên về thư viện các lớp, mỗi lớp 5 quyển truyện. Hỏi có bao nhiêu lớp được chia truyện?", answer: "30"},
+        {stt: 62, question: "Lớp 3A có 25 học sinh cùng đi tới rạp chiếu phim bằng xe taxi. Biết mỗi xe chở được tối đa là 4 học sinh. Hỏi lớp 3A cần ít nhất bao nhiêu xe để có thể chở hết các bạn đến được rạp?", answer: "7"},
+        {stt: 63, question: "Kết quả của 344 chia cho 8 được là:\n\nA. 43\nB. 40\nC. 28\nD. 12", answer: "A"},
+        {stt: 64, question: "Số 64 giảm đi mấy lần để được 8?\n\nA. 7 lần\nB. 6 lần\nC. 8 lần\nD. 9 lần", answer: "C"},
+        {stt: 65, question: "Nhà An có 4 chuồng gà, mỗi chuồng có 9 con gà. Nhà An đã bán đi 1/3 số gà đó. Hỏi nhà An đã bán đi bao nhiêu con gà?\n\nA. 36 con gà\nB. 12 con gà\nC. 15 con gà\nD. 18 con gà", answer: "B"}
+    ];
+
+    let currentQuizQuestions = [];
+    let currentQuestionIndex = 0;
+    let studentAnswers = [];
+    let timerInterval = null;
+    let timeLeft = 120;
+
+    // Đợi toàn bộ HTML tải xong mới gán hàm để tránh lỗi bảo mật 'file:'
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // Gắn sự kiện cho nút Bắt đầu
+        const startBtn = document.getElementById('btn-start-quiz');
+        if(startBtn) {
+            startBtn.addEventListener('click', startQuiz);
+        }
+
+        // Gắn sự kiện cho nút Setting của phụ huynh
+        const settingBtn = document.getElementById('btn-setting-parent');
+        if(settingBtn) {
+            settingBtn.addEventListener('click', openAdmin);
+        }
+    });
+
+    function switchScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function goHome() {
+        clearInterval(timerInterval);
+        switchScreen('screen-home');
+    }
+
+    function startQuiz() {
+        let shuffled = [...dbQuestions].sort(() => 0.5 - Math.random());
+        currentQuizQuestions = shuffled.slice(0, 20);
+        currentQuestionIndex = 0;
+        studentAnswers = new Array(20).fill(null);
+        switchScreen('screen-quiz');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        if (currentQuestionIndex >= 20) {
+            finishQuiz();
+            return;
+        }
+        document.getElementById('quiz-progress').innerText = `Câu số: ${currentQuestionIndex + 1} / 20`;
+        let qData = currentQuizQuestions[currentQuestionIndex];
+        document.getElementById('quiz-question-text').innerText = qData.question;
+        document.getElementById('student-answer').value = "";
+        document.getElementById('student-answer').focus();
+
+        clearInterval(timerInterval);
+        timeLeft = 120;
+        document.getElementById('countdown').innerText = timeLeft;
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('countdown').innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                studentAnswers[currentQuestionIndex] = null;
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        }, 1000);
+    }
+
+    function nextQuestion() {
+        let ansInput = document.getElementById('student-answer').value.trim();
+        studentAnswers[currentQuestionIndex] = ansInput === "" ? null : ansInput;
+        clearInterval(timerInterval);
+        currentQuestionIndex++;
+        loadQuestion();
+    }
+
+    function finishQuiz() {
+        clearInterval(timerInterval);
+        switchScreen('screen-result');
+        let correctCount = 0;
+        let wrongCount = 0;
+
+        for (let i = 0; i < 20; i++) {
+            let stuAns = studentAnswers[i];
+            let trueAns = currentQuizQuestions[i].answer.trim();
+            if (stuAns === null) {
+                wrongCount++;
+            } else {
+                if (stuAns.toLowerCase() === trueAns.toLowerCase()) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            }
+        }
+
+        document.getElementById('res-correct').innerText = correctCount;
+        document.getElementById('res-wrong').innerText = wrongCount;
+
+        let msgBox = document.getElementById('reward-message');
+        if (correctCount >= 18) {
+            msgBox.className = "reward-msg reward-success";
+            msgBox.innerText = "🎉 Xin chúc mừng Su được chơi điện tử 10 phút! 🎮";
+        } else {
+            msgBox.className = "reward-msg reward-fail";
+            msgBox.innerText = "✍️ Tiếp tục làm bài đúng mới được chơi điện tử nhé! Cố lên con yêu! 💪";
+        }
+    }
+
+    function openAdmin() {
+        let password = prompt("Nhập mật khẩu phụ huynh để vào mục quản lý:");
+        if (password === "111111") {
+            switchScreen('screen-admin');
+            renderAdminTable();
+        } else if (password !== null) {
+            alert("⚠️ Sai mật khẩu rồi ạ! Vui lòng thử lại.");
+        }
+    }
+
+    function renderAdminTable() {
+        let tbody = document.getElementById('admin-table-body');
+        tbody.innerHTML = "";
+        dbQuestions.forEach((item, index) => {
+            let tr = document.createElement('tr');
+            let tdStt = document.createElement('td');
+            tdStt.innerText = item.stt;
+            tdStt.style.textAlign = "center";
+            tdStt.style.fontWeight = "bold";
+            tr.appendChild(tdStt);
+
+            let tdQuestion = document.createElement('td');
+            tdQuestion.contentEditable = "true";
+            tdQuestion.innerText = item.question;
+            tdQuestion.addEventListener('blur', function() {
+                dbQuestions[index].question = this.innerText;
+            });
+            tr.appendChild(tdQuestion);
+
+            let tdAnswer = document.createElement('td');
+            tdAnswer.contentEditable = "true";
+            tdAnswer.innerText = item.answer;
+            tdAnswer.style.textAlign = "center";
+            tdAnswer.style.fontWeight = "bold";
+            tdAnswer.style.color = "#ff477e";
+            tdAnswer.addEventListener('blur', function() {
+                dbQuestions[index].answer = this.innerText.trim();
+            });
+            tr.appendChild(tdAnswer);
+            tbody.appendChild(tr);
+        });
+    }
+</script>
